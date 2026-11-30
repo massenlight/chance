@@ -32,7 +32,7 @@ test('every in-page link points at an existing section', () => {
 
 test('every image the page shows exists in the repo', () => {
   const srcs = [...html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]);
-  assert.ok(srcs.filter(s => s.startsWith('assets/partners/')).length === 14, 'all 14 partner logos are on the page');
+  assert.ok(srcs.filter(s => s.startsWith('assets/partners/')).length === 13, 'all 13 partner logos are on the page (半糖ㄉ冰 removed at the client\'s request)');
   for (const src of srcs) assert.ok(existsSync(new URL(src, import.meta.url)), src);
   assert.doesNotMatch(html, /預留合作廠商LOGO區/);
 });
